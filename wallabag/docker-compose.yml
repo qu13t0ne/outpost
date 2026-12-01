@@ -28,7 +28,9 @@ services:
       - db
       - redis
   db:
-    image: mariadb
+    # Pinned to the series the data directory was last opened by. An unpinned tag
+    # let a pull jump majors over live data; bump deliberately, with a backup.
+    image: mariadb:12.2
     restart: unless-stopped
     environment:
       - MYSQL_ROOT_PASSWORD=$MYSQL_ROOT_PASSWD
