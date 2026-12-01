@@ -1,0 +1,7 @@
+# Wix blog. Without this, graby picks the Thunderbolt bootstrap script as the article.
+# Teasers in the recent-posts list use <p data-hook="post-description">, so the body is scoped to <section>.
+title: //h1[@data-hook='post-title']
+body: //section[@data-hook='post-description']
+strip: //script
+strip: //style
+test_url: https://www.philvenables.com/post/scaling-security-the-7-pillars-of-elite-cybersecurity-programs
